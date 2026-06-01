@@ -1,26 +1,83 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  --color-brand: #d62828;
+  --color-brand-deep: #b81f1f;
+  --color-brand-soft: #fdf2f2;
+  --color-surface: #fafaf9;
+  --color-warm: #fff7ed;
+  --color-ink: #0f0f0f;
+  --color-muted: #6b7280;
+  --color-border: rgba(15, 15, 15, 0.08);
+  --glass: rgba(255, 255, 255, 0.72);
+  --gradient-hero: linear-gradient(135deg, #d62828 0%, #ffffff 85%);
+  --background: #fafaf9;
+  --foreground: #0f0f0f;
 }
 
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --color-brand: var(--color-brand);
+  --color-brand-deep: var(--color-brand-deep);
+  --color-brand-soft: var(--color-brand-soft);
+  --color-surface: var(--color-surface);
+  --color-warm: var(--color-warm);
+  --color-ink: var(--color-ink);
+  --color-muted: var(--color-muted);
+  --font-sans: var(--font-inter);
 }
 
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
   }
 }
 
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-inter), system-ui, sans-serif;
+  overflow-x: hidden;
+}
+
+.glass-card {
+  background: var(--glass);
+  backdrop-filter: blur(24px);
+  -webkit-backdrop-filter: blur(24px);
+  border: 1px solid rgba(255, 255, 255, 0.85);
+  box-shadow:
+    0 4px 24px rgba(15, 15, 15, 0.04),
+    0 1px 2px rgba(15, 15, 15, 0.02);
+}
+
+.arch-card {
+  border-radius: 1.25rem 1.25rem 2.5rem 1.25rem;
+}
+
+.batik-pattern {
+  background-image: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23D62828' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zm0-30V0h-2v4h-4v2h4v4h2V6h4V4h-4zM6 34v-4H4v4H0v2h4v4h2v-4h4v-2H6zM6 4V0H4v4H0v2h4v4h2V6h4V4H6z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E");
+}
+
+.hero-gradient {
+  background: radial-gradient(
+      ellipse 80% 60% at 70% 20%,
+      rgba(214, 40, 40, 0.12) 0%,
+      transparent 60%
+    ),
+    radial-gradient(
+      ellipse 60% 50% at 20% 80%,
+      rgba(255, 247, 237, 0.8) 0%,
+      transparent 50%
+    ),
+    var(--color-surface);
+}
+
+.section-number {
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
 }
